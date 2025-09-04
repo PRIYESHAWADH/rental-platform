@@ -1,0 +1,98 @@
+{
+  "overview": {
+    "title": "Dashboard",
+    "welcome": "Welcome, {{name}}!",
+    "stats": {
+      "properties": "Properties",
+      "bookmarks": "Bookmarks",
+      "payments": "Payments",
+      "notifications": "Notifications"
+    }
+  },
+  "navigation": {
+    "overview": "Overview",
+    "properties": "Properties",
+    "saved": "Saved Properties",
+    "payments": "Payment History",
+    "settings": "Account Settings"
+  },
+  "properties": {
+    "title": "My Properties",
+    "empty": "You don't have any properties yet.",
+    "addNew": "Add New Property",
+    "status": {
+      "active": "Active",
+      "pending": "Pending",
+      "inactive": "Inactive"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "view": "View",
+      "activate": "Activate",
+      "deactivate": "Deactivate"
+    }
+  },
+  "saved": {
+    "title": "Saved Properties",
+    "empty": "You haven't saved any properties yet.",
+    "removeAll": "Remove All"
+  },
+  "payments": {
+    "title": "Payment History",
+    "empty": "No payment history available.",
+    "filters": {
+      "all": "All",
+      "completed": "Completed",
+      "pending": "Pending",
+      "failed": "Failed"
+    },
+    "table": {
+      "date": "Date",
+      "description": "Description",
+      "amount": "Amount",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "status": {
+      "completed": "Completed",
+      "pending": "Pending",
+      "failed": "Failed"
+    }
+  },
+  "settings": {
+    "title": "Account Settings",
+    "profile": {
+      "title": "Profile Information",
+      "subtitle": "Update your account profile information.",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email address",
+      "phone": "Phone number",
+      "save": "Save changes"
+    },
+    "password": {
+      "title": "Update Password",
+      "subtitle": "Ensure your account is using a secure password.",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm password",
+      "update": "Update password"
+    },
+    "notifications": {
+      "title": "Notification Settings",
+      "subtitle": "Manage your notification preferences.",
+      "email": "Email notifications",
+      "push": "Push notifications",
+      "marketing": "Marketing emails",
+      "save": "Save preferences"
+    },
+    "delete": {
+      "title": "Delete Account",
+      "subtitle": "Permanently delete your account and all of your data.",
+      "warning": "Once your account is deleted, all of your resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.",
+      "confirm": "I understand, delete my account",
+      "cancel": "Cancel"
+    }
+  }
+}

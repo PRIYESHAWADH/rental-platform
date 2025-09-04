@@ -1,0 +1,129 @@
+{
+  "search": {
+    "title": "Find Your Perfect Rental",
+    "filters": {
+      "title": "Filters",
+      "propertyType": "Property Type",
+      "priceRange": "Price Range",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "amenities": "Amenities",
+      "apply": "Apply Filters",
+      "clear": "Clear Filters"
+    },
+    "results": {
+      "found": "{{count}} properties found",
+      "found_one": "1 property found",
+      "found_other": "{{count}} properties found",
+      "noResults": "No properties found matching your criteria",
+      "sortBy": "Sort by",
+      "sortOptions": {
+        "recommended": "Recommended",
+        "newest": "Newest",
+        "priceLowToHigh": "Price: Low to High",
+        "priceHighToLow": "Price: High to Low"
+      }
+    }
+  },
+  "card": {
+    "favorite": "Save to favorites",
+    "unfavorite": "Remove from favorites",
+    "perMonth": "/month",
+    "bedrooms": "{{count}} bed",
+    "bedrooms_one": "1 bed",
+    "bedrooms_other": "{{count}} beds",
+    "bathrooms": "{{count}} bath",
+    "bathrooms_one": "1 bath",
+    "bathrooms_other": "{{count}} baths",
+    "sqft": "{{area}} sq ft",
+    "viewDetails": "View details"
+  },
+  "details": {
+    "title": "Property Details",
+    "description": "Description",
+    "features": "Features",
+    "amenities": "Amenities",
+    "location": "Location",
+    "contactLandlord": "Contact Landlord",
+    "scheduleViewing": "Schedule a Viewing",
+    "applyNow": "Apply Now",
+    "similarProperties": "Similar Properties",
+    "propertyInfo": {
+      "type": "Property Type",
+      "size": "Size",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "yearBuilt": "Year Built",
+      "availableFrom": "Available From",
+      "petsAllowed": "Pets Allowed",
+      "furnished": "Furnished"
+    },
+    "reviews": {
+      "title": "Reviews",
+      "rating": "{{rating}} out of 5",
+      "writeReview": "Write a Review",
+      "noReviews": "No reviews yet"
+    }
+  },
+  "create": {
+    "title": "List Your Property",
+    "steps": {
+      "basicInfo": "Basic Information",
+      "details": "Property Details",
+      "amenities": "Amenities",
+      "photos": "Photos",
+      "location": "Location",
+      "pricing": "Pricing",
+      "review": "Review"
+    },
+    "form": {
+      "title": "Title",
+      "description": "Description",
+      "propertyType": "Property Type",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "area": "Area (sq ft)",
+      "address": "Address",
+      "city": "City",
+      "state": "State/Province",
+      "zipCode": "Zip/Postal Code",
+      "country": "Country",
+      "price": "Monthly Rent",
+      "depositAmount": "Security Deposit",
+      "availableFrom": "Available From",
+      "petsAllowed": "Pets Allowed",
+      "furnished": "Furnished",
+      "uploadPhotos": "Upload Photos",
+      "dragAndDrop": "Drag and drop files here, or click to select files",
+      "maxFiles": "You can upload up to 10 photos",
+      "next": "Next",
+      "previous": "Previous",
+      "submit": "Submit Listing"
+    }
+  },
+  "amenities": {
+    "airConditioning": "Air Conditioning",
+    "heating": "Heating",
+    "washer": "Washer",
+    "dryer": "Dryer",
+    "parking": "Parking",
+    "gym": "Gym",
+    "pool": "Pool",
+    "elevator": "Elevator",
+    "dishwasher": "Dishwasher",
+    "furnished": "Furnished",
+    "balcony": "Balcony",
+    "petsAllowed": "Pets Allowed",
+    "wifi": "WiFi",
+    "tv": "TV",
+    "smokingAllowed": "Smoking Allowed"
+  },
+  "propertyTypes": {
+    "apartment": "Apartment",
+    "house": "House",
+    "condo": "Condo",
+    "townhouse": "Townhouse",
+    "studio": "Studio",
+    "duplex": "Duplex"
+  }
+}

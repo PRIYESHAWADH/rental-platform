@@ -1,0 +1,101 @@
+{
+  "navigation": {
+    "home": "Startseite",
+    "search": "Suchen",
+    "dashboard": "Dashboard",
+    "account": "Konto",
+    "signIn": "Anmelden",
+    "signUp": "Registrieren",
+    "logout": "Abmelden",
+    "profile": "Profil"
+  },
+  "brand": {
+    "name": "RentalHub"
+  },
+  "buttons": {
+    "submit": "Absenden",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "view": "Ansehen",
+    "search": "Suchen",
+    "filter": "Filtern",
+    "clear": "Löschen",
+    "close": "Schließen"
+  },
+  "footer": {
+    "company": {
+      "title": "Unternehmen",
+      "description": "Wir sind eine führende Mietplattform, die Immobilienbesitzer mit Mietern weltweit verbindet. Unsere Mission ist es, das Mieten einfach, sicher und für jeden zugänglich zu machen."
+    },
+    "quickLinks": {
+      "title": "Schnelllinks",
+      "about": "Über uns",
+      "contact": "Kontakt",
+      "pricing": "Preise",
+      "faq": "FAQ"
+    },
+    "legal": {
+      "title": "Rechtliches",
+      "terms": "Nutzungsbedingungen",
+      "privacy": "Datenschutzrichtlinie",
+      "cookies": "Cookie-Richtlinie"
+    },
+    "contact": {
+      "title": "Kontakt",
+      "address": "123 Mietstraße, Stadt, Land",
+      "phone": "+1 (555) 123-4567",
+      "email": "support@rentalhub.com"
+    },
+    "copyright": "© {{year}} RentalHub. Alle Rechte vorbehalten.",
+    "socialMedia": {
+      "facebook": "Facebook",
+      "twitter": "Twitter",
+      "instagram": "Instagram",
+      "linkedin": "LinkedIn"
+    }
+  },
+  "errors": {
+    "general": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "notFound": "Seite nicht gefunden",
+    "unauthorized": "Sie sind nicht berechtigt, auf diese Seite zuzugreifen",
+    "serverError": "Serverfehler. Bitte versuchen Sie es später erneut."
+  },
+  "loading": "Wird geladen...",
+  "home": {
+    "hero": {
+      "title": "Finden Sie Ihre perfekte Mietwohnung",
+      "description": "Entdecken Sie tausende von Mietobjekten weltweit. Ob Sie eine gemütliche Wohnung oder ein geräumiges Haus suchen, wir haben das Richtige für Sie."
+    },
+    "search": {
+      "title": "Starten Sie Ihre Suche",
+      "location": "Standort",
+      "locationPlaceholder": "Wo suchen Sie?",
+      "propertyType": "Immobilientyp",
+      "propertyTypes": {
+        "all": "Alle Immobilien",
+        "apartment": "Wohnung",
+        "house": "Haus",
+        "condo": "Eigentumswohnung",
+        "villa": "Villa"
+      },
+      "budget": "Budget",
+      "budgetRanges": {
+        "any": "Jeder Preis",
+        "low": "0€ - 1.000€",
+        "medium": "1.000€ - 2.500€",
+        "high": "2.500€ - 5.000€",
+        "luxury": "5.000€+"
+      },
+      "button": "Immobilien suchen"
+    },
+    "featured": {
+      "title": "Ausgewählte Immobilien"
+    },
+    "cta": {
+      "findRental": "Mietobjekt finden",
+      "listProperty": "Immobilie inserieren"
+    }
+  }
+}

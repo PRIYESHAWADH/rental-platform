@@ -1,0 +1,101 @@
+{
+  "navigation": {
+    "home": "Accueil",
+    "search": "Rechercher",
+    "dashboard": "Tableau de bord",
+    "account": "Compte",
+    "signIn": "Se connecter",
+    "signUp": "S'inscrire",
+    "logout": "Déconnexion",
+    "profile": "Profil"
+  },
+  "brand": {
+    "name": "RentalHub"
+  },
+  "buttons": {
+    "submit": "Soumettre",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "view": "Voir",
+    "search": "Rechercher",
+    "filter": "Filtrer",
+    "clear": "Effacer",
+    "close": "Fermer"
+  },
+  "footer": {
+    "company": {
+      "title": "Entreprise",
+      "description": "Nous sommes une plateforme de location leader qui connecte les propriétaires avec les locataires du monde entier. Notre mission est de rendre la location simple, sécurisée et accessible à tous."
+    },
+    "quickLinks": {
+      "title": "Liens rapides",
+      "about": "À propos de nous",
+      "contact": "Contact",
+      "pricing": "Tarifs",
+      "faq": "FAQ"
+    },
+    "legal": {
+      "title": "Mentions légales",
+      "terms": "Conditions d'utilisation",
+      "privacy": "Politique de confidentialité",
+      "cookies": "Politique des cookies"
+    },
+    "contact": {
+      "title": "Contact",
+      "address": "123 Rue de Location, Ville, Pays",
+      "phone": "+1 (555) 123-4567",
+      "email": "support@rentalhub.com"
+    },
+    "copyright": "© {{year}} RentalHub. Tous droits réservés.",
+    "socialMedia": {
+      "facebook": "Facebook",
+      "twitter": "Twitter",
+      "instagram": "Instagram",
+      "linkedin": "LinkedIn"
+    }
+  },
+  "errors": {
+    "general": "Une erreur s'est produite. Veuillez réessayer.",
+    "notFound": "Page non trouvée",
+    "unauthorized": "Vous n'êtes pas autorisé à accéder à cette page",
+    "serverError": "Erreur du serveur. Veuillez réessayer plus tard."
+  },
+  "loading": "Chargement...",
+  "home": {
+    "hero": {
+      "title": "Trouvez votre location parfaite",
+      "description": "Découvrez des milliers de propriétés à louer dans le monde entier. Que vous cherchiez un appartement confortable ou une maison spacieuse, nous avons ce qu'il vous faut."
+    },
+    "search": {
+      "title": "Commencez votre recherche",
+      "location": "Emplacement",
+      "locationPlaceholder": "Où cherchez-vous ?",
+      "propertyType": "Type de propriété",
+      "propertyTypes": {
+        "all": "Toutes les propriétés",
+        "apartment": "Appartement",
+        "house": "Maison",
+        "condo": "Condominium",
+        "villa": "Villa"
+      },
+      "budget": "Budget",
+      "budgetRanges": {
+        "any": "Tous les prix",
+        "low": "0€ - 1 000€",
+        "medium": "1 000€ - 2 500€",
+        "high": "2 500€ - 5 000€",
+        "luxury": "5 000€+"
+      },
+      "button": "Rechercher des propriétés"
+    },
+    "featured": {
+      "title": "Propriétés en vedette"
+    },
+    "cta": {
+      "findRental": "Trouver une location",
+      "listProperty": "Lister votre propriété"
+    }
+  }
+}

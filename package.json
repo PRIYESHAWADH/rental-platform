@@ -1,0 +1,36 @@
+{
+  "name": "rental-platform",
+  "version": "1.0.0",
+  "description": "Digital Rental Platform for Bangalore/India with global scale",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=packages/frontend-web",
+    "dev:backend": "npm run dev --workspace=packages/backend",
+    "dev:mobile": "npm run dev --workspace=packages/mobile-app",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "format": "npm run format --workspaces --if-present",
+    "clean": "npm run clean --workspaces --if-present"
+  },
+  "keywords": [
+    "rental",
+    "property",
+    "real-estate",
+    "india",
+    "bangalore"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  }
+}

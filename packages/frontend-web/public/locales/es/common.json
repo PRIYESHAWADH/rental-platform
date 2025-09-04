@@ -1,0 +1,101 @@
+{
+  "navigation": {
+    "home": "Inicio",
+    "search": "Buscar",
+    "dashboard": "Panel",
+    "account": "Cuenta",
+    "signIn": "Iniciar sesión",
+    "signUp": "Registrarse",
+    "logout": "Cerrar sesión",
+    "profile": "Perfil"
+  },
+  "brand": {
+    "name": "RentalHub"
+  },
+  "buttons": {
+    "submit": "Enviar",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "view": "Ver",
+    "search": "Buscar",
+    "filter": "Filtrar",
+    "clear": "Limpiar",
+    "close": "Cerrar"
+  },
+  "footer": {
+    "company": {
+      "title": "Empresa",
+      "description": "Somos una plataforma líder de alquiler que conecta a propietarios con inquilinos en todo el mundo. Nuestra misión es hacer que el alquiler sea simple, seguro y accesible para todos."
+    },
+    "quickLinks": {
+      "title": "Enlaces rápidos",
+      "about": "Sobre nosotros",
+      "contact": "Contacto",
+      "pricing": "Precios",
+      "faq": "Preguntas frecuentes"
+    },
+    "legal": {
+      "title": "Legal",
+      "terms": "Términos de servicio",
+      "privacy": "Política de privacidad",
+      "cookies": "Política de cookies"
+    },
+    "contact": {
+      "title": "Contacto",
+      "address": "123 Calle Alquiler, Ciudad, País",
+      "phone": "+1 (555) 123-4567",
+      "email": "soporte@rentalhub.com"
+    },
+    "copyright": "© {{year}} RentalHub. Todos los derechos reservados.",
+    "socialMedia": {
+      "facebook": "Facebook",
+      "twitter": "Twitter",
+      "instagram": "Instagram",
+      "linkedin": "LinkedIn"
+    }
+  },
+  "errors": {
+    "general": "Algo salió mal. Por favor, inténtelo de nuevo.",
+    "notFound": "Página no encontrada",
+    "unauthorized": "No está autorizado para acceder a esta página",
+    "serverError": "Error del servidor. Por favor, inténtelo más tarde."
+  },
+  "loading": "Cargando...",
+  "home": {
+    "hero": {
+      "title": "Encuentra tu alquiler perfecto",
+      "description": "Descubre miles de propiedades de alquiler en todo el mundo. Ya sea que estés buscando un acogedor apartamento o una espaciosa casa, te tenemos cubierto."
+    },
+    "search": {
+      "title": "Comienza tu búsqueda",
+      "location": "Ubicación",
+      "locationPlaceholder": "¿Dónde estás buscando?",
+      "propertyType": "Tipo de propiedad",
+      "propertyTypes": {
+        "all": "Todas las propiedades",
+        "apartment": "Apartamento",
+        "house": "Casa",
+        "condo": "Condominio",
+        "villa": "Villa"
+      },
+      "budget": "Presupuesto",
+      "budgetRanges": {
+        "any": "Cualquier precio",
+        "low": "$0 - $1,000",
+        "medium": "$1,000 - $2,500",
+        "high": "$2,500 - $5,000",
+        "luxury": "$5,000+"
+      },
+      "button": "Buscar propiedades"
+    },
+    "featured": {
+      "title": "Propiedades destacadas"
+    },
+    "cta": {
+      "findRental": "Encontrar un alquiler",
+      "listProperty": "Listar tu propiedad"
+    }
+  }
+}

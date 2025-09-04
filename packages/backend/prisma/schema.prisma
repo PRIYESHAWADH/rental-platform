@@ -1,0 +1,546 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User models
+enum UserRole {
+  TENANT
+  LANDLORD
+  ADMIN
+  SUPPORT
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+  PENDING_VERIFICATION
+}
+
+enum KYCStatus {
+  NOT_SUBMITTED
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+model User {
+  id                String            @id @default(uuid())
+  email             String            @unique
+  passwordHash      String
+  role              UserRole
+  status            UserStatus        @default(PENDING_VERIFICATION)
+  firstName         String
+  lastName          String
+  phone             String?
+  profileImageUrl   String?
+  bio               String?           @db.Text
+  dateOfBirth       DateTime?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  lastLoginAt       DateTime?
+  emailVerified     Boolean           @default(false)
+  phoneVerified     Boolean           @default(false)
+  kycStatus         KYCStatus         @default(NOT_SUBMITTED)
+  refreshToken      String?
+  resetToken        String?
+  resetTokenExpiry  DateTime?
+  emailVerificationToken String?
+  phoneVerificationToken String?
+  emailVerificationExpires DateTime?
+  phoneVerificationExpires DateTime?
+  
+  // Email notification preferences
+  emailNotificationPreferences Json? // Store as JSON for flexibility
+  
+  // Relations
+  tenant            TenantProfile?    // One-to-one relation with TenantProfile
+  landlord          LandlordProfile?  // One-to-one relation with LandlordProfile
+  admin             AdminProfile?     // One-to-one relation with AdminProfile
+  support           SupportProfile?   // One-to-one relation with SupportProfile
+  properties        Property[]        // One-to-many relation with Property
+  bookings          Booking[]        // One-to-many relation with Booking
+  payments          Payment[]        // One-to-many relation with Payment
+  reviews           Review[]         // One-to-many relation with Review
+  notifications     Notification[]   // One-to-many relation with Notification
+  maintenanceRequests MaintenanceRequest[] // One-to-many relation with MaintenanceRequest
+  consentLogs       ConsentLog[]     // One-to-many relation with ConsentLog
+  auditLogs         AuditLog[]       // One-to-many relation with AuditLog
+}
+
+model TenantProfile {
+  id                String    @id @default(uuid())
+  userId            String    @unique
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  employmentStatus  String?
+  employerName      String?
+  employer          String?
+  monthlyIncome     Float?
+  occupation        String?
+  preferredLocations String[]  // Array of location preferences
+  preferredPropertyTypes String[] // Array of property type preferences
+  budgetMin         Float?
+  budgetMax         Float?
+  moveInDate        DateTime?
+  leaseTermPreference String?
+  creditScore       Int?
+  emergencyContactName String?
+  emergencyContactPhone String?
+  identityProofType String?
+  identityProofNumber String?
+  identityProofUrl  String?
+  addressProofUrl   String?
+  incomeProofUrl    String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  
+  // Relations
+  rentalApplications RentalApplication[] // One-to-many relation with RentalApplication
+}
+
+model LandlordProfile {
+  id                String    @id @default(uuid())
+  userId            String    @unique
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyName       String?
+  gstNumber         String?
+  panNumber         String?
+  licenseNumber     String?
+  bankName          String?
+  accountNumber     String?
+  ifscCode          String?
+  accountHolderName String?
+  businessAddress   String?   @db.Text
+  verificationStatus String?  // PENDING, VERIFIED, REJECTED
+  verificationDocuments String[] // Array of document URLs
+  experience        String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  
+  // Relations
+  properties        Property[] // One-to-many relation with Property
+}
+
+model AdminProfile {
+  id                String    @id @default(uuid())
+  userId            String    @unique
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  adminLevel        String    @default("STAFF") // SUPER_ADMIN, ADMIN, STAFF
+  permissions       String[]  // Array of permission codes
+  assignedRegions   String[]  // Array of region codes
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+model SupportProfile {
+  id                String    @id @default(uuid())
+  userId            String    @unique
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  department        String?
+  expertise         String[]  // Array of expertise areas
+  availability      Json?     // Store availability schedule as JSON
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+// Property models
+enum PropertyType {
+  APARTMENT
+  HOUSE
+  VILLA
+  STUDIO
+  PG
+  HOSTEL
+  OFFICE
+  SHOP
+  WAREHOUSE
+  LAND
+}
+
+enum PropertyStatus {
+  DRAFT
+  PUBLISHED
+  RENTED
+  UNAVAILABLE
+  UNDER_REVIEW
+  REJECTED
+}
+
+enum ListingType {
+  RENT
+  LEASE
+  PG
+  COLIVING
+}
+
+model Property {
+  id                String    @id @default(uuid())
+  ownerId           String
+  owner             User      @relation(fields: [ownerId], references: [id], map: "Property_owner_fkey")
+  landlordId        String
+  landlord          LandlordProfile @relation(fields: [landlordId], references: [id], map: "Property_landlord_fkey")
+  title             String
+  description       String    @db.Text
+  propertyType      PropertyType
+  listingType       ListingType
+  status            PropertyStatus @default(DRAFT)
+  price             Float
+  pricePerDay       Float?
+  securityDeposit   Float
+  maintenanceFee    Float?
+  availableFrom     DateTime
+  minLeaseDuration  Int       // In months
+  maxLeaseDuration  Int?      // In months
+  furnished         Boolean   @default(false)
+  furnishingDetails String?   @db.Text
+  builtUpArea       Float     // In square feet
+  carpetArea        Float?    // In square feet
+  bedrooms          Int?
+  bathrooms         Int?
+  balconies         Int?
+  floors            Int?
+  floorNumber       Int?
+  carParking        Int       @default(0)
+  twoWheelerParking Int       @default(0)
+  petFriendly       Boolean   @default(false)
+  nonVegAllowed     Boolean   @default(true)
+  bachelorsAllowed  Boolean   @default(true)
+  familiesAllowed   Boolean   @default(true)
+  preferredTenants  String?   // Comma-separated preferences
+  amenities         String[]  // Array of amenity codes
+  rules             String[]  // Array of rule codes
+  nearbyPlaces      String[]  // Array of nearby place descriptions
+  averageRating     Float?    // Calculated average rating
+  totalReviews      Int       @default(0)
+  reviewCount       Int       @default(0)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  verifiedAt        DateTime?
+  verifiedBy        String?
+  rejectionReason   String?
+  
+  // Embedded location for easier querying
+  address           String
+  locality          String
+  city              String
+  state             String
+  country           String
+  postalCode        String
+  latitude          Float?
+  longitude          Float?
+  landmark          String?
+  
+  // Relations
+  images            PropertyImage[] // One-to-many relation with PropertyImage
+  documents         PropertyDocument[] // One-to-many relation with PropertyDocument
+  bookings          Booking[] // One-to-many relation with Booking
+  reviews           Review[] // One-to-many relation with Review
+  maintenanceRequests MaintenanceRequest[] // One-to-many relation with MaintenanceRequest
+  rentalApplications RentalApplication[] // One-to-many relation with RentalApplication
+}
+
+model PropertyImage {
+  id                String    @id @default(uuid())
+  propertyId        String
+  property          Property  @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  url               String
+  caption           String?
+  isPrimary         Boolean   @default(false)
+  order             Int       @default(0)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+model PropertyDocument {
+  id                String    @id @default(uuid())
+  propertyId        String
+  property          Property  @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  name              String
+  url               String
+  type              String    // LEASE_AGREEMENT, PROPERTY_TAX, INSURANCE, etc.
+  documentType      String?   // LEASE_AGREEMENT, PROPERTY_TAX, INSURANCE, etc.
+  size              Int       // File size in bytes
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+// Amenity and Rule models for better organization
+model Amenity {
+  id          String   @id @default(uuid())
+  code        String   @unique
+  name        String
+  category    String   // BASIC, KITCHEN, LAUNDRY, OUTDOOR, etc.
+  icon        String?
+  description String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Rule {
+  id          String   @id @default(uuid())
+  code        String   @unique
+  name        String
+  category    String   // GENERAL, NOISE, PETS, SMOKING, etc.
+  description String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Booking models
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+  REJECTED
+  ACTIVE
+  CHECKED_IN
+  CHECKED_OUT
+}
+
+model Booking {
+  id                String        @id @default(uuid())
+  propertyId        String
+  property          Property      @relation(fields: [propertyId], references: [id])
+  tenantId          String
+  tenant            User          @relation(fields: [tenantId], references: [id])
+  moveInDate        DateTime
+  moveOutDate       DateTime?
+  startDate         DateTime?
+  endDate           DateTime?
+  duration          Int           // In months
+  totalAmount       Float
+  securityDeposit   Float
+  status            BookingStatus @default(PENDING)
+  notes             String?       @db.Text
+  cancellationReason String?      @db.Text
+  cancellationDate  DateTime?
+  cancelledAt       DateTime?
+  statusUpdatedAt   DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  
+  // Relations
+  payments          Payment[]
+  maintenanceRequests MaintenanceRequest[]
+  reviews           Review[]
+  lease             Lease?
+}
+
+model RentalApplication {
+  id                String    @id @default(uuid())
+  propertyId        String
+  property          Property  @relation(fields: [propertyId], references: [id])
+  tenantId          String
+  tenant            TenantProfile @relation(fields: [tenantId], references: [id])
+  status            String    @default("PENDING") // PENDING, APPROVED, REJECTED
+  documents         String[]  // Array of document URLs
+  notes             String?   @db.Text
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+model Lease {
+  id                String    @id @default(uuid())
+  bookingId         String    @unique
+  booking           Booking   @relation(fields: [bookingId], references: [id])
+  startDate         DateTime
+  endDate           DateTime
+  terms             Json      // Store lease terms as JSON
+  documentUrl       String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+// Payment models
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+enum PaymentType {
+  RENT
+  SECURITY_DEPOSIT
+  BOOKING_FEE
+  MAINTENANCE
+  PENALTY
+  REFUND
+  SUBSCRIPTION
+}
+
+enum PaymentMethod {
+  CREDIT_CARD
+  DEBIT_CARD
+  UPI
+  NET_BANKING
+  WALLET
+  CASH
+  BANK_TRANSFER
+  ONLINE
+}
+
+enum PaymentGateway {
+  RAZORPAY
+  STRIPE
+  MANUAL
+}
+
+model Payment {
+  id                String        @id @default(uuid())
+  bookingId         String?
+  booking           Booking?      @relation(fields: [bookingId], references: [id])
+  userId            String
+  user              User          @relation(fields: [userId], references: [id])
+  amount            Float
+  currency          String        @default("INR")
+  paymentType       PaymentType
+  paymentMethod     PaymentMethod?
+  paymentGateway    PaymentGateway?
+  status            PaymentStatus @default(PENDING)
+  gatewayResponse   Json?         // Store gateway response as JSON
+  notes             String?       @db.Text
+  dueDate           DateTime?
+  processedAt       DateTime?
+  paidDate          DateTime?
+  refundedAmount    Float?        // Amount refunded if any
+  refundReason      String?       @db.Text
+  refundedAt        DateTime?
+  refundedDate      DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+}
+
+// Maintenance models
+enum MaintenanceRequestStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum MaintenancePriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+model MaintenanceRequest {
+  id                String                    @id @default(uuid())
+  propertyId        String
+  property          Property                  @relation(fields: [propertyId], references: [id])
+  userId            String
+  user              User                      @relation(fields: [userId], references: [id])
+  title             String
+  description       String                    @db.Text
+  priority          MaintenancePriority       @default(MEDIUM)
+  status            MaintenanceRequestStatus  @default(PENDING)
+  category          String?                   // PLUMBING, ELECTRICAL, HVAC, etc.
+  scheduledDate     DateTime?
+  notes             String?                   @db.Text
+  imageUrls         String[]                  // Array of image URLs
+  availableDates    DateTime[]                // Array of available dates
+  assignedTo        String?                   // User ID of assigned person
+  assignedToId      String?
+  statusUpdatedAt   DateTime?
+  completedDate     DateTime?
+  cost              Float?                    // Cost of maintenance
+  createdAt         DateTime                  @default(now())
+  updatedAt         DateTime                  @updatedAt
+  
+  // Relations
+  logs              MaintenanceLog[]
+  booking           Booking?                  @relation(fields: [bookingId], references: [id])
+  bookingId         String?
+}
+
+model MaintenanceLog {
+  id                    String    @id @default(uuid())
+  maintenanceRequestId  String
+  maintenanceRequest    MaintenanceRequest @relation(fields: [maintenanceRequestId], references: [id])
+  action                String    // Status change, comment, etc.
+  description           String?   @db.Text
+  performedBy           String    // User ID
+  performedAt           DateTime  @default(now())
+}
+
+// Notification models
+model Notification {
+  id                String    @id @default(uuid())
+  userId            String
+  user              User      @relation(fields: [userId], references: [id])
+  type              String    // System, email, SMS, push, etc.
+  title             String
+  message           String    @db.Text
+  isRead            Boolean   @default(false)
+  readAt            DateTime?
+  actionUrl         String?   // URL to navigate to when clicked
+  link              String?   // URL to navigate to when clicked
+  relatedEntityType String?   // Property, Booking, Payment, etc.
+  relatedEntityId   String?   // ID of the related entity
+  data              Json?     // Additional data as JSON
+  channels          String[]  // Array of channels: email, sms, push, in_app
+  priority          String    @default("NORMAL") // LOW, NORMAL, HIGH, URGENT
+  scheduledAt       DateTime? // For scheduled notifications
+  sentAt            DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+// Review models
+model Review {
+  id                String    @id @default(uuid())
+  propertyId        String
+  property          Property  @relation(fields: [propertyId], references: [id])
+  userId            String
+  user              User      @relation(fields: [userId], references: [id])
+  bookingId         String?
+  booking           Booking?  @relation(fields: [bookingId], references: [id])
+  rating            Int       // 1-5 stars
+  comment           String?   @db.Text
+  response          String?   @db.Text // Landlord's response
+  isVerified        Boolean   @default(false)
+  isReported        Boolean   @default(false)
+  isPublished       Boolean   @default(true)
+  reportReason      String?   @db.Text
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+// Consent and Audit models
+model ConsentLog {
+  id                String    @id @default(uuid())
+  userId            String
+  user              User      @relation(fields: [userId], references: [id])
+  consentType       String    // Terms, Privacy, Marketing, etc.
+  granted           Boolean
+  ipAddress         String?
+  userAgent         String?
+  createdAt         DateTime  @default(now())
+}
+
+model AuditLog {
+  id                String    @id @default(uuid())
+  userId            String
+  user              User      @relation(fields: [userId], references: [id])
+  action            String    // Login, Logout, Profile Update, etc.
+  resource          String?   // Resource being accessed
+  resourceId        String?   // ID of the resource
+  ipAddress         String?
+  userAgent         String?
+  metadata          Json?     // Additional data as JSON
+  createdAt         DateTime  @default(now())
+}
